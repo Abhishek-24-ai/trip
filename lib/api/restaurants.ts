@@ -1,0 +1,115 @@
+import type { DiscoveryPlace } from "@/types";
+import { fetchNearbyPlacesOSM } from "./places";
+
+export const SAMPLE_RESTAURANTS: DiscoveryPlace[] = [
+  {
+    id: "demo_rest_1",
+    name: "Kokani Spice Kitchen — Sample Listing",
+    category: "restaurant",
+    lat: 15.5490,
+    lng: 73.7600,
+    address: "Calangute Main Rd, North Goa (Sample)",
+    distanceKm: 0.9,
+    rating: 4.5,
+    cuisine: "Goan, Seafood, Veg Thali",
+    priceRange: "₹250 – ₹450 / person (est.)",
+    openingHours: "12:00 – 23:00 (typical)",
+    amenities: ["Parking", "Family Seating", "UPI"],
+    familyFriendly: true,
+    source: "demo",
+    provider: "TripMate Sample Food Directory",
+    verifiedPrice: false,
+  },
+  {
+    id: "demo_rest_2",
+    name: "Darbar Highway Dhaba — Sample Listing",
+    category: "restaurant",
+    lat: 15.7210,
+    lng: 74.2210,
+    address: "Belagavi–Goa Corridor (Sample)",
+    distanceKm: 3.4,
+    rating: 4.2,
+    cuisine: "North Indian, South Indian, Breakfast",
+    priceRange: "₹150 – ₹300 / person (est.)",
+    openingHours: "07:00 – 22:30 (typical)",
+    amenities: ["Clean Restrooms", "EV/Car Parking", "Pure Veg Options"],
+    familyFriendly: true,
+    source: "demo",
+    provider: "TripMate Sample Food Directory",
+    verifiedPrice: false,
+  },
+  {
+    id: "demo_rest_3",
+    name: "Baga Roastery & Cafe — Sample Listing",
+    category: "cafe",
+    lat: 15.5562,
+    lng: 73.7540,
+    address: "Tito's Lane Crossing, Baga, Goa (Sample)",
+    distanceKm: 0.6,
+    rating: 4.4,
+    cuisine: "Coffee, Breakfast, Bakery, Continental",
+    priceRange: "₹220 – ₹400 / person (est.)",
+    openingHours: "08:00 – 22:00 (typical)",
+    amenities: ["Wi-Fi", "Outdoor Seating", "AC"],
+    familyFriendly: true,
+    source: "demo",
+    provider: "TripMate Sample Food Directory",
+    verifiedPrice: false,
+  },
+  {
+    id: "demo_rest_4",
+    name: "Malnad Coffee House — Sample Listing",
+    category: "cafe",
+    lat: 12.4210,
+    lng: 75.7350,
+    address: "MG Road, Madikeri, Coorg (Sample)",
+    distanceKm: 1.2,
+    rating: 4.6,
+    cuisine: "Coorgi, Filter Coffee, Breakfast",
+    priceRange: "₹160 – ₹280 / person (est.)",
+    openingHours: "07:30 – 21:00 (typical)",
+    amenities: ["Quick Service", "Family Friendly"],
+    familyFriendly: true,
+    source: "demo",
+    provider: "TripMate Sample Food Directory",
+    verifiedPrice: false,
+  },
+  {
+    id: "demo_rest_5",
+    name: "Udupi Sagar Pure Veg — Sample Listing",
+    category: "restaurant",
+    lat: 15.4930,
+    lng: 73.8290,
+    address: "Panaji Market Area, Goa (Sample)",
+    distanceKm: 0.8,
+    rating: 4.3,
+    cuisine: "South Indian, Dosa, Meals",
+    priceRange: "₹120 – ₹240 / person (est.)",
+    openingHours: "07:00 – 22:00 (typical)",
+    amenities: ["Pure Veg", "AC Hall", "Takeaway"],
+    familyFriendly: true,
+    source: "demo",
+    provider: "TripMate Sample Food Directory",
+    verifiedPrice: false,
+  },
+];
+
+export async function discoverRestaurantsNear(
+  lat: number,
+  lng: number,
+  radiusMeters = 8000
+): Promise<{ items: DiscoveryPlace[]; mode: "live" | "demo"; note: string }> {
+  const liveOsm = await fetchNearbyPlacesOSM(lat, lng, "restaurant", radiusMeters);
+  if (liveOsm.length > 0) {
+    return {
+      items: liveOsm,
+      mode: "live",
+      note: "Real restaurant locations retrieved from OpenStreetMap Overpass. Menu prices are not provided by OSM.",
+    };
+  }
+  return {
+    items: SAMPLE_RESTAURANTS,
+    mode: "demo",
+    note: "Showing sample restaurant discovery listings with estimated Indian meal ranges.",
+  };
+}
